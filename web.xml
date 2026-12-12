@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+  <servlet>
+    <servlet-name>StudySearch</servlet-name>
+    <servlet-class>com.medivault.pacs.StudySearchServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>StudySearch</servlet-name>
+    <url-pattern>/pacs/studies/search</url-pattern>
+  </servlet-mapping>
+  <servlet>
+    <servlet-name>CentralErrorHandler</servlet-name>
+    <servlet-class>com.medivault.pacs.CentralErrorHandler</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>CentralErrorHandler</servlet-name>
+    <url-pattern>/pacs/error/handler</url-pattern>
+  </servlet-mapping>
+  <error-page>
+    <exception-type>java.lang.Throwable</exception-type>
+    <location>/pacs/error/handler</location>
+  </error-page>
+  <error-page>
+    <error-code>500</error-code>
+    <location>/pacs/error/handler</location>
+  </error-page>
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+  </welcome-file-list>
+</web-app>
